@@ -1,6 +1,6 @@
 # procedure:
-1) start up stack, wait for grafana to compile
-2) env-load -orgs 100 load # or more/less. each org has 4 endpoints with 3 checks enabled
+1. start up stack, wait for grafana to compile
+2. env-load -orgs 100 load # or more/less. each org has 4 endpoints with 3 checks enabled
 3) ./measure.sh so we get start getting perf stats straight away
 4) run graphite-watcher:
  * verify that number of metrics matches 30 * num_orgs * 4 = 12000 # or slightly more, not sure why
