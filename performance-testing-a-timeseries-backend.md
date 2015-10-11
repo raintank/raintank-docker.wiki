@@ -5,4 +5,5 @@
 4. run graphite-watcher:
  * verify that number of metrics matches 30 * num_orgs * 4 = 12000 # or slightly more, not sure why
  * it should not show any errors.  and it'll start sending lag metrics
-5. vegeta benchmarks min+max diversity, for last 5min, for last 1 hour, last day, hour in the past
+5. vegeta benchmarks min+max diversity, for last 5min, for last 1 hour, last day, hour in the past. TODO get vegeta data in graphs
+6. take snapshot of the dashboard. TODO create dashboard
