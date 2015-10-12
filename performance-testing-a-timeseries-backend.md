@@ -7,3 +7,7 @@
  * it should not show any errors.  and it'll start sending lag metrics
 5. vegeta benchmarks min+max diversity, for last 5min, for last 1 hour, last day, hour in the past. TODO get vegeta data in graphs
 6. take snapshot of the dashboard. TODO create dashboard. make sure graphite-watcher did not show any errors. also check graphite-api, cassandra logs for errors
+
+# watch out for: high cpu due to wireless drivers
+
+if i'm on wifi, even though everything should go through loopbacks, a lot of cpu time is spent in iwlwifi kernel process, and in grafana/nsq_* processes that do a lot of network io (for redis, statsd, etc). (can easily be confirmed with profiling). the solution is just disable wifi on the host
