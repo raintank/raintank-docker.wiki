@@ -2,7 +2,7 @@
 1. start up stack, wait for grafana to compile
 2. env-load -orgs 100 load # or more/less. each org has 4 endpoints with 3 checks enabled
 3. [./measure.sh](https://github.com/raintank/raintank-docker/blob/06ddd553909bf90900c4754aa7970098224b3e54/measure.sh) so we get start getting perf stats straight away
-4. run graphite-watcher:
+4. run [graphite-watcher](https://github.com/raintank/raintank-metric/tree/tank/graphite-watcher):
  * verify that number of metrics matches 30 * num_orgs * 4 = 12000 # or slightly more, not sure why
  * it should not show any errors.  and it'll start sending lag metrics
 5. vegeta benchmarks min+max diversity, for last 5min, for last 1 hour, last day, hour in the past. TODO get vegeta data in graphs
