@@ -7,6 +7,7 @@
  * it should not show any errors.  and it'll start sending lag metrics
 5. vegeta benchmarks min+max diversity, for last 5min, for last 1 hour, last day, hour in the past. TODO get vegeta data in graphs
 6. take snapshot of the dashboard. TODO create dashboard. make sure graphite-watcher did not show any errors. also check graphite-api, cassandra logs for errors
+7. also check that no alerting ticks or jobs were skipped
 
 # watch out for: high cpu due to wireless drivers
 
