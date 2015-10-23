@@ -1,11 +1,9 @@
 # procedure:
 1. grafana-dev/conf/custom.ini: alerting enabled false # stresses grafana cpu too much, also sometimes the system can't keep up and it's hard to include that data in the results.
 1. ./setup_dev.sh
-1. start up stack, wait for grafana to compile
+1. start up stack
+4. run [graphite-watcher](https://github.com/raintank/raintank-metric/tree/tank/graphite-watcher) when stack is up, or at least when ES is up. it'll start sending useful metrics. it should not show errors! in the sys dashboard the number of metrics should soon become, and stay 30 * num_orgs * 4 = 12000
 2. [env-load](https://github.com/raintank/env-load): `env-load load` # defaults to 100 orgs. each org has 4 endpoints with 3 checks enabled
-4. run [graphite-watcher](https://github.com/raintank/raintank-metric/tree/tank/graphite-watcher):
- * verify that number of metrics matches 30 * num_orgs * 4 = 12000 # or slightly more, not sure why
- * it should not show any errors.  and it'll start sending lag metrics
 5. vegeta benchmarks min+max diversity, for last 5min, for last 1 hour, last day, hour in the past. TODO get vegeta data in graphs
 6. take snapshot of the dashboard. TODO create dashboard. make sure graphite-watcher did not show any errors. also check graphite-api, cassandra logs for errors
 7. also check that no alerting ticks or jobs were skipped, and your host hard drive didn't run full, that tends to cause slowdowns
