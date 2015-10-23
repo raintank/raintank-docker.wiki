@@ -1,8 +1,8 @@
 # procedure:
-1. update grafana config to have alerting jobqueue_size like 1000 and executors 20, so alerting will keep up. ./setup_dev.sh
+1. grafana-dev/conf/custom.ini: alerting enabled false # stresses grafana cpu too much, also sometimes the system can't keep up and it's hard to include that data in the results.
+1. ./setup_dev.sh
 1. start up stack, wait for grafana to compile
-2. [env-load](https://github.com/raintank/env-load): `env-load -orgs 100 load` # or more/less. each org has 4 endpoints with 3 checks enabled (use updated env-load so it doesn't do alert notifications see https://github.com/raintank/raintank-docker/issues/41)
-3. [./measure.sh](https://github.com/raintank/raintank-docker/blob/06ddd553909bf90900c4754aa7970098224b3e54/measure.sh) so we get start getting perf stats straight away
+2. [env-load](https://github.com/raintank/env-load): `env-load -orgs 100 load` # or more/less. each org has 4 endpoints with 3 checks enabled
 4. run [graphite-watcher](https://github.com/raintank/raintank-metric/tree/tank/graphite-watcher):
  * verify that number of metrics matches 30 * num_orgs * 4 = 12000 # or slightly more, not sure why
  * it should not show any errors.  and it'll start sending lag metrics
