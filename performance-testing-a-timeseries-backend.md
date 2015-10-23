@@ -2,7 +2,7 @@
 1. grafana-dev/conf/custom.ini: alerting enabled false # stresses grafana cpu too much, also sometimes the system can't keep up and it's hard to include that data in the results.
 1. ./setup_dev.sh
 1. start up stack, wait for grafana to compile
-2. [env-load](https://github.com/raintank/env-load): `env-load -orgs 100 load` # or more/less. each org has 4 endpoints with 3 checks enabled
+2. [env-load](https://github.com/raintank/env-load): `env-load load` # defaults to 100 orgs. each org has 4 endpoints with 3 checks enabled
 4. run [graphite-watcher](https://github.com/raintank/raintank-metric/tree/tank/graphite-watcher):
  * verify that number of metrics matches 30 * num_orgs * 4 = 12000 # or slightly more, not sure why
  * it should not show any errors.  and it'll start sending lag metrics
